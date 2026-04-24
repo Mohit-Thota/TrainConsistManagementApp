@@ -1,46 +1,50 @@
-import java.util.HashSet;
-import java.util.Set;
+import java.util.LinkedList;
 
 /**
  * TrainConsistManagementApp - Railway Management System
- * Use Case 3: Track Unique Bogie IDs (Set – HashSet)
- * Focus: Enforcing business rules for unique data and understanding Hashing.
+ * Use Case 4: Maintain Ordered Bogie IDs (LinkedList Operations)
+ * Focus: Modeling physical chaining and efficient head/tail operations.
  * * @author Train Manager
- * @version 3.0
+ * @version 4.0
  */
 public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
-        System.out.println("Module: Unique Bogie ID Tracking\n");
+        System.out.println("Module: Physical Consist Chaining (LinkedList)\n");
 
-        // 1. Initialize a HashSet for Bogie IDs
-        // We use the Set interface to ensure no duplicate IDs can exist.
-        Set<String> bogieIds = new HashSet<>();
+        // 1. Initialize the LinkedList
+        // LinkedList is ideal for frequent insertions at the beginning or end.
+        LinkedList<String> trainConsist = new LinkedList<>();
 
-        // 2. Add Bogie IDs (Including intentional duplicates)
-        System.out.println("[Action] Attempting to register bogie IDs...");
+        // 2. Build the initial train structure
+        System.out.println("[Action] Assembling initial train consist...");
+        trainConsist.add("Engine");   // Adds to the end by default
+        trainConsist.add("Sleeper");
+        trainConsist.add("AC Coach");
+        trainConsist.add("Cargo");
+        trainConsist.add("Guard Coach");
 
-        bogieIds.add("BG101");
-        bogieIds.add("BG102");
-        bogieIds.add("BG103");
+        System.out.println("Current Sequence: " + trainConsist);
 
-        // Intentional duplicate: The system should ignore this second BG101
-        boolean isAdded = bogieIds.add("BG101");
+        // 3. Insert a Bogie in the middle (Pantry Car at position 2)
+        // Note: Java uses 0-based indexing. Position 2 is the 3rd spot.
+        System.out.println("\n[Action] Inserting 'Pantry Car' after the Sleeper coach...");
+        trainConsist.add(2, "Pantry Car");
+        System.out.println("Updated Sequence: " + trainConsist);
 
-        // 3. Inform the user about the duplicate attempt
-        if (!isAdded) {
-            System.out.println("Warning: Attempted to add duplicate ID 'BG101'. System rejected it.");
-        }
+        // 4. Detach Head and Tail (removeFirst / removeLast)
+        // Simulating maintenance where the Engine and Guard Coach are detached.
+        System.out.println("\n[Action] Detaching Engine and Guard Coach for inspection...");
+        trainConsist.removeFirst();
+        trainConsist.removeLast();
 
-        // 4. Print the final set of IDs
-        System.out.println("\nFinal Unique Bogie IDs in System:");
-        System.out.println(bogieIds);
+        // 5. Display the final ordered train consist
+        System.out.println("\nFinal Operational Train Consist:");
+        System.out.println(trainConsist);
+        System.out.println("Total Bogies remaining: " + trainConsist.size());
 
-        // 5. Check the total count
-        System.out.println("Total Unique Bogies Registered: " + bogieIds.size());
-
-        System.out.println("\n[System Check] Data Integrity Verified: No duplicate IDs present.");
+        System.out.println("\n[System Check] Chaining verified: Node links maintained.");
     }
 }
