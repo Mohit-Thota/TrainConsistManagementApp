@@ -3,33 +3,48 @@ import java.util.List;
 
 /**
  * TrainConsistManagementApp - Railway Management System
- * Use Case 1: Initialize Train and Display Consist Summary
- * This class serves as the single entry point and demonstrates basic list initialization.
+ * Use Case 2: Add Passenger Bogies to Train (ArrayList Operations)
+ * Focus: Demonstrating add, remove, and search operations in a dynamic collection.
  * * @author Train Manager
- * @version 1.0
+ * @version 2.0
  */
 public class TrainConsistManagementApp {
 
-    /**
-     * The main method is the entry point of the application.
-     * It initializes the train consist and displays the startup message.
-     * * @param args Command-line arguments
-     */
     public static void main(String[] args) {
 
-        // 1. Print Welcome Message
         System.out.println("=== Train Consist Management App ===");
-        System.out.println("System Initialized...\n");
 
-        // 2. Initialize an empty List using ArrayList (Dynamic Collection)
-        // We use the List interface to store our bogies (represented as Strings for now).
-        List<String> trainConsist = new ArrayList<>();
+        // 1. Initialize the ArrayList for passenger bogies
+        List<String> passengerBogies = new ArrayList<>();
 
-        // 3. Display Initial Bogie Count
-        // .size() is a method of the List interface used to get the number of elements.
-        System.out.println("Initial Train State:");
-        System.out.println("Total Bogies Attached: " + trainConsist.size());
+        // 2. Add Bogies (Create)
+        // ArrayList maintains "Insertion Order" - the order bogies are attached.
+        passengerBogies.add("Sleeper");
+        passengerBogies.add("AC Chair");
+        passengerBogies.add("First Class");
 
-        System.out.println("\nReady for consist composition...");
+        System.out.println("\n[Action] Adding bogies: Sleeper, AC Chair, First Class...");
+        System.out.println("Current Consist: " + passengerBogies);
+
+        // 3. Remove a Bogie (Delete)
+        // Shunting: Removing the AC Chair bogie from the middle of the train.
+        System.out.println("\n[Action] Detaching 'AC Chair' bogie for maintenance...");
+        passengerBogies.remove("AC Chair");
+
+        System.out.println("Updated Consist: " + passengerBogies);
+
+        // 4. Check Existence (Search/Read)
+        // Verify if a specific type of bogie is currently part of the consist.
+        System.out.println("\n[Action] Checking for 'Sleeper' bogie...");
+        if (passengerBogies.contains("Sleeper")) {
+            System.out.println("Result: Sleeper bogie is attached to the engine.");
+        } else {
+            System.out.println("Result: Sleeper bogie not found in consist.");
+        }
+
+        // 5. Display Final State
+        System.out.println("\nFinal Train State:");
+        System.out.println("Total Bogies: " + passengerBogies.size());
+        System.out.println("Final Consist: " + passengerBogies);
     }
 }
