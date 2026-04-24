@@ -1,10 +1,10 @@
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
- * Bogie Class - Represents a physical train car with attributes.
- * This introduces object-oriented modeling into our collections.
+ * Bogie Class - Represents a physical train car.
+ * (Reused from UC7 with the addition of the capacity check logic)
  */
 class Bogie {
     private String name;
@@ -26,43 +26,51 @@ class Bogie {
 
 /**
  * TrainConsistManagementApp - Railway Management System
- * Use Case 7: Sort Bogies by Capacity (Comparator)
- * Focus: Custom object collections and business-logic-driven sorting.
+ * Use Case 8: Filter Passenger Bogies Using Streams
+ * Focus: Functional-style processing and conditional selection using Stream API.
  * * @author Train Manager
- * @version 7.0
+ * @version 8.0
  */
 public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
-        System.out.println("Module: Capacity-Based Planning (Comparator)\n");
+        System.out.println("Module: Operational Filtering (Stream API)\n");
 
         // 1. Initialize a List of Bogie objects
-        List<Bogie> passengerBogies = new ArrayList<>();
+        List<Bogie> allBogies = new ArrayList<>();
+        allBogies.add(new Bogie("Sleeper", 72));
+        allBogies.add(new Bogie("AC Chair Car", 56));
+        allBogies.add(new Bogie("First Class", 24));
+        allBogies.add(new Bogie("General", 90));
+        allBogies.add(new Bogie("Double Decker", 120));
 
-        // 2. Create and add Bogie objects to the list
-        passengerBogies.add(new Bogie("Sleeper", 72));
-        passengerBogies.add(new Bogie("AC Chair Car", 56));
-        passengerBogies.add(new Bogie("First Class", 24));
-        passengerBogies.add(new Bogie("General", 90));
+        System.out.println("--- All Available Bogies in Yard ---");
+        allBogies.forEach(System.out::println);
 
-        System.out.println("--- Original Consist (Before Sorting) ---");
-        passengerBogies.forEach(System.out::println);
+        // 2. Define the Filtering Threshold
+        int capacityThreshold = 60;
+        System.out.println("\n[Action] Filtering bogies with capacity > " + capacityThreshold + "...");
 
-        // 3. Define and apply a Comparator
-        // We use Comparator.comparingInt to sort bogies based on their capacity.
-        // To see high-capacity first, we can use .reversed().
-        System.out.println("\n[Action] Sorting bogies by capacity (Descending)...");
-        passengerBogies.sort(Comparator.comparingInt(Bogie::getCapacity).reversed());
+        // 3. Apply Stream Pipeline: stream() -> filter() -> collect()
+        // filter(): Takes a Lambda expression (predicate) to test each bogie.
+        // collect(): Gathers the results back into a new List.
+        List<Bogie> highCapacityBogies = allBogies.stream()
+                .filter(b -> b.getCapacity() > capacityThreshold)
+                .collect(Collectors.toList());
 
-        // 4. Display the sorted results
-        System.out.println("--- Optimized Planning Order (High to Low Capacity) ---");
-        for (Bogie b : passengerBogies) {
-            System.out.println(b);
+        // 4. Display the Filtered Results
+        System.out.println("--- High Capacity Bogies Found ---");
+        if (highCapacityBogies.isEmpty()) {
+            System.out.println("No bogies match the specified criteria.");
+        } else {
+            highCapacityBogies.forEach(System.out::println);
         }
 
-        // 5. Verification
-        System.out.println("\n[System Check] List reordered according to capacity logic.");
+        // 5. Verification of Original List Integrity
+        System.out.println("\n[System Check] Original list size: " + allBogies.size());
+        System.out.println("[System Check] Filtered list size: " + highCapacityBogies.size());
+        System.out.println("[System Check] Result: Only bogies exceeding " + capacityThreshold + " seats were selected.");
     }
 }
