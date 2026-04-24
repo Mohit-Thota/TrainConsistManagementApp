@@ -1,50 +1,51 @@
-import java.util.LinkedList;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * TrainConsistManagementApp - Railway Management System
- * Use Case 4: Maintain Ordered Bogie IDs (LinkedList Operations)
- * Focus: Modeling physical chaining and efficient head/tail operations.
+ * Use Case 6: Map Bogie to Capacity (HashMap)
+ * Focus: Associating attributes with entities using Key-Value pairs.
  * * @author Train Manager
- * @version 4.0
+ * @version 6.0
  */
 public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
-        System.out.println("Module: Physical Consist Chaining (LinkedList)\n");
+        System.out.println("Module: Bogie Capacity Mapping (HashMap)\n");
 
-        // 1. Initialize the LinkedList
-        // LinkedList is ideal for frequent insertions at the beginning or end.
-        LinkedList<String> trainConsist = new LinkedList<>();
+        // 1. Initialize a HashMap
+        // Key (String): Bogie Name
+        // Value (Integer): Seating or Load Capacity
+        Map<String, Integer> bogieCapacityMap = new HashMap<>();
 
-        // 2. Build the initial train structure
-        System.out.println("[Action] Assembling initial train consist...");
-        trainConsist.add("Engine");   // Adds to the end by default
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC Coach");
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard Coach");
+        // 2. Mapping bogies to their respective capacities (Create/Update)
+        System.out.println("[Action] Mapping bogies to their seating/load capacities...");
 
-        System.out.println("Current Sequence: " + trainConsist);
+        bogieCapacityMap.put("Sleeper", 72);
+        bogieCapacityMap.put("AC Chair Car", 56);
+        bogieCapacityMap.put("First Class", 24);
+        bogieCapacityMap.put("General", 90);
+        bogieCapacityMap.put("Cargo-Goods", 500); // 500 Tons
 
-        // 3. Insert a Bogie in the middle (Pantry Car at position 2)
-        // Note: Java uses 0-based indexing. Position 2 is the 3rd spot.
-        System.out.println("\n[Action] Inserting 'Pantry Car' after the Sleeper coach...");
-        trainConsist.add(2, "Pantry Car");
-        System.out.println("Updated Sequence: " + trainConsist);
+        // 3. Demonstrating Key-Value Association
+        // If we "put" a key that already exists, it updates the value.
+        bogieCapacityMap.put("General", 100); // Updated General bogie capacity
 
-        // 4. Detach Head and Tail (removeFirst / removeLast)
-        // Simulating maintenance where the Engine and Guard Coach are detached.
-        System.out.println("\n[Action] Detaching Engine and Guard Coach for inspection...");
-        trainConsist.removeFirst();
-        trainConsist.removeLast();
+        // 4. Iterating through the Map using entrySet()
+        // This allows us to see the "Key" and "Value" as a single unit.
+        System.out.println("\n--- Current Bogie Capacity Inventory ---");
+        for (Map.Entry<String, Integer> entry : bogieCapacityMap.entrySet()) {
+            System.out.println("Bogie Type: " + entry.getKey() + " | Capacity: " + entry.getValue());
+        }
 
-        // 5. Display the final ordered train consist
-        System.out.println("\nFinal Operational Train Consist:");
-        System.out.println(trainConsist);
-        System.out.println("Total Bogies remaining: " + trainConsist.size());
+        // 5. Fast Lookup Demonstration
+        String searchKey = "Sleeper";
+        if (bogieCapacityMap.containsKey(searchKey)) {
+            System.out.println("\n[Lookup] Capacity for " + searchKey + ": " + bogieCapacityMap.get(searchKey));
+        }
 
-        System.out.println("\n[System Check] Chaining verified: Node links maintained.");
+        System.out.println("\n[System Check] Mapping complete. Operational data linked to consist.");
     }
 }
