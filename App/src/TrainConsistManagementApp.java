@@ -1,50 +1,46 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * TrainConsistManagementApp - Railway Management System
- * Use Case 2: Add Passenger Bogies to Train (ArrayList Operations)
- * Focus: Demonstrating add, remove, and search operations in a dynamic collection.
+ * Use Case 3: Track Unique Bogie IDs (Set – HashSet)
+ * Focus: Enforcing business rules for unique data and understanding Hashing.
  * * @author Train Manager
- * @version 2.0
+ * @version 3.0
  */
 public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
+        System.out.println("Module: Unique Bogie ID Tracking\n");
 
-        // 1. Initialize the ArrayList for passenger bogies
-        List<String> passengerBogies = new ArrayList<>();
+        // 1. Initialize a HashSet for Bogie IDs
+        // We use the Set interface to ensure no duplicate IDs can exist.
+        Set<String> bogieIds = new HashSet<>();
 
-        // 2. Add Bogies (Create)
-        // ArrayList maintains "Insertion Order" - the order bogies are attached.
-        passengerBogies.add("Sleeper");
-        passengerBogies.add("AC Chair");
-        passengerBogies.add("First Class");
+        // 2. Add Bogie IDs (Including intentional duplicates)
+        System.out.println("[Action] Attempting to register bogie IDs...");
 
-        System.out.println("\n[Action] Adding bogies: Sleeper, AC Chair, First Class...");
-        System.out.println("Current Consist: " + passengerBogies);
+        bogieIds.add("BG101");
+        bogieIds.add("BG102");
+        bogieIds.add("BG103");
 
-        // 3. Remove a Bogie (Delete)
-        // Shunting: Removing the AC Chair bogie from the middle of the train.
-        System.out.println("\n[Action] Detaching 'AC Chair' bogie for maintenance...");
-        passengerBogies.remove("AC Chair");
+        // Intentional duplicate: The system should ignore this second BG101
+        boolean isAdded = bogieIds.add("BG101");
 
-        System.out.println("Updated Consist: " + passengerBogies);
-
-        // 4. Check Existence (Search/Read)
-        // Verify if a specific type of bogie is currently part of the consist.
-        System.out.println("\n[Action] Checking for 'Sleeper' bogie...");
-        if (passengerBogies.contains("Sleeper")) {
-            System.out.println("Result: Sleeper bogie is attached to the engine.");
-        } else {
-            System.out.println("Result: Sleeper bogie not found in consist.");
+        // 3. Inform the user about the duplicate attempt
+        if (!isAdded) {
+            System.out.println("Warning: Attempted to add duplicate ID 'BG101'. System rejected it.");
         }
 
-        // 5. Display Final State
-        System.out.println("\nFinal Train State:");
-        System.out.println("Total Bogies: " + passengerBogies.size());
-        System.out.println("Final Consist: " + passengerBogies);
+        // 4. Print the final set of IDs
+        System.out.println("\nFinal Unique Bogie IDs in System:");
+        System.out.println(bogieIds);
+
+        // 5. Check the total count
+        System.out.println("Total Unique Bogies Registered: " + bogieIds.size());
+
+        System.out.println("\n[System Check] Data Integrity Verified: No duplicate IDs present.");
     }
 }
